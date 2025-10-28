@@ -1,47 +1,68 @@
 from __future__ import annotations
 import os
+import sys
 from logging.config import fileConfig
+from pathlib import Path
 from sqlalchemy import engine_from_config, pool
 from alembic import context
 
-# this is the Alembic Config object, which provides
-# access to the values within the .ini file in use.
+try:
+    from dotenv import load_dotenv 
+except Exception:
+    load_dotenv = None
+
+BASE_DIR = Path(__file__).resolve().parents[1] 
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+if load_dotenv:
+    env_path = BASE_DIR / ".env"
+    if env_path.exists():
+        load_dotenv(env_path)
+
 config = context.config
 
-# Interpret the config file for Python logging.
-# This line sets up loggers basically.
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# add your model's MetaData object here
-# for 'autogenerate' support
-from app.models import Base  # noqa
+DATABASE_URL = os.getenv("DATABASE_URL")
+if DATABASE_URL:
+    config.set_main_option("sqlalchemy.url", DATABASE_URL)
+
+from app.core.db import Base 
+from app.models import user, news, comment, refresh_session
+
 target_metadata = Base.metadata
 
-def get_url():
-    url = os.getenv("DATABASE_URL")
-    if url:
-        return url
-    return config.get_main_option("sqlalchemy.url")
 
-def run_migrations_offline():
+def run_migrations_offline() -> None:
+    url = config.get_main_option("sqlalchemy.url")
+    if not url:
+        raise RuntimeError("sqlalchemy.url не задан. Проверь .env → DATABASE_URL или alembic.ini.")
+
     context.configure(
-        url=get_url(),
+        url=url,
         target_metadata=target_metadata,
         literal_binds=True,
-        dialect_opts={"paramstyle": "named"},
-        compare_type=True,
+        compare_type=True,    
         compare_server_default=True,
     )
 
     with context.begin_transaction():
         context.run_migrations()
 
-def run_migrations_online():
+
+def run_migrations_online() -> None:
+    configuration = config.get_section(config.config_ini_section) or {}
+    url = configuration.get("sqlalchemy.url")
+    if not url:
+        raise RuntimeError("sqlalchemy.url не задан. Проверь .env → DATABASE_URL или alembic.ini.")
+
     connectable = engine_from_config(
-        {"sqlalchemy.url": get_url()},
+        configuration,
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
+        future=True,
     )
 
     with connectable.connect() as connection:
@@ -54,6 +75,7 @@ def run_migrations_online():
 
         with context.begin_transaction():
             context.run_migrations()
+
 
 if context.is_offline_mode():
     run_migrations_offline()
