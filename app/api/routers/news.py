@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 import logging
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
@@ -7,7 +8,7 @@ from app.core.db import get_session
 from app.core.auth_deps import get_current_user, ensure_can_edit_news
 from app.models.user import User, UserRole
 from app.models.news import News
-
+from app.tasks.notifications import send_new_news_notifications
 from app.core.cache import get_json, set_json, delete
 from app.core.db import settings
 
@@ -37,6 +38,12 @@ def create_news(
     session.commit()
     delete(f"news:{news.id}")
     session.refresh(news)
+    session.add(news)
+    session.commit()
+    delete(f"news:{news.id}")
+    session.refresh(news)
+
+    send_new_news_notifications.delay(news.id)
     return {"id": news.id, "title": news.title, "author_id": news.author_id}
 
 

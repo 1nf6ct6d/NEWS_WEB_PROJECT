@@ -26,9 +26,10 @@ def get_json(key: str) -> Optional[Any]:
 def delete(key: str) -> None:
     redis_client.delete(key)
 
-def sadd(key: str, *members: str) -> None:
+def sadd(key: str, *members: str) -> int:
     if members:
-        redis_client.sadd(key, *members)
+        return redis_client.sadd(key, *members)
+    return 0
 
 def srem(key: str, *members: str) -> None:
     if members:

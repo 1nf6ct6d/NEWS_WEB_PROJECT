@@ -1,0 +1,6 @@
+2025-11-13 15:26:11,752 INFO notifications - NEW_NEWS user_id=1 email=testuser@test.com news_id=2 title='Celery test news'
+2025-11-13 15:26:11,754 INFO notifications - NEW_NEWS user_id=3 email=testevg@example.com news_id=2 title='Celery test news'
+2025-11-13 15:26:11,755 INFO notifications - NEW_NEWS user_id=2 email=test@example.com news_id=2 title='Celery test news'
+2025-11-13 15:47:47,924 INFO notifications - NEW_NEWS user_id=1 email=testuser@test.com news_id=3 title='Celeryyyy test news'
+2025-11-13 15:47:47,925 INFO notifications - NEW_NEWS user_id=3 email=testevg@example.com news_id=3 title='Celeryyyy test news'
+2025-11-13 15:47:47,926 INFO notifications - NEW_NEWS user_id=2 email=test@example.com news_id=3 title='Celeryyyy test news'
