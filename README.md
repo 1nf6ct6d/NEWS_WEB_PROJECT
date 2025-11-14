@@ -1,159 +1,69 @@
-# Myasnikov Evgeniy  CRUD API
+# Myasnikov Evgeniy  Добавление кэша в приложение
 
 ## TL;DR
-CRUD API с сущностями: **User**, **News**, **Comment**.
+Необходимо добавить теплый кэш новостей посредством Redis, TTL - 5 минут
+Необходимо перенести информацию о сессиях пользователей в кэш Redis
+Рассмотреть вариант хранения пользователей в кэше без чувствительных данных, так как запросы к таблице происходят часто в рамках проверки авторизации  
 
-## Требования
-- Python 3.10+
-- Библиотеки: SQLAlchemy, FastAPI, Alembic, psycopg
-- СУБД: Postgres
-- Хранение контента как JSONB
+## Функциональные требования
+Добавить новую зависимость в виде Redis
+Подключить эту зависимость в сервисе новостей и пользователей, так как кэшируем их
+Вместо обращений к БД в рамках таблицы с сессиями необходимо использовать Redis (ttl поставить в зависимости от жизни refresh токена)
 
-## Архитектура
-- `app/models.py` — SQLAlchemy модели
-- `app/schemas.py` — Pydantic-схемы
-- `app/db.py` — подключение к БД
-- `app/routers/*.py` — CRUD-ручки
-- `alembic/` — миграции
+## Нефункциональные требования
+Поддерживаемая версия Python: 3.10+
+Используемые библиотеки: FastAPI, SQLAlchemy, redis
+Используемая СУБД: Postgres
+Приложение должно корректно стартовать и отвечать на по созданным ручкам без без ошибок.
 
-## Проверка
-- Проверка curl
-- В ответы API: 400 - ошибка валидации, 201 - создано, 404 - не найдено, 403 - запрещено
+## Стек
+FastAPI 
+SQLAlchemy 
+Alembic 
+Redis 
+PyJWT
+argon2-cffi
+Postman
 
-## Модель данных
-Связи:
-- Один пользователь может оставить много комментариев.
-- Одна новость может содержать много комментариев.
-- При удалении новости или пользователя их комментарии удаляются автоматически.
+## Структура взаимодействия с PostgreSQL и Redis
+В PostgreSQL хранятся данные:
+  таблица users — пользователи, роли, хэши паролей и статус is_verified_author;
+  взаимодействие через SQLAlchemy ORM.
 
-Поля:
-Поля модели:
-- id — уникальный идентификатор комментария. Присваивается автоматически.
-- text — текст комментария, который написал пользователь.
-- published_at — дата и время публикации комментария. Устанавливается автоматически в момент создания.
-- news_id — ссылка на новость, под которой оставлен комментарий (внешний ключ к таблице news).
-- author_id — ссылка на пользователя, который оставил комментарий (внешний ключ к таблице users).
+Redis нужен для быстрого доступа и управления сессиями:
+  для каждой авторизации создаётся ключ session с информацией о пользователе, IP, User-Agent и сроком действия;
+  ключ user_sessions содержит n-множество всех активных sid пользователя;
+  при logout выполняется удаление session и исключение из множества user_sessions;
+  при рефреше TTL обновляется, а при обращении к несуществующей сессии возвращается Session expired or not found.
 
-### 1) Запуск Postgres
+**Смена прав пользователя**
+docker exec -it lab3myasnikovesredis-db-1 psql -U postgres -d newsdb -c 'UPDATE "users" SET role = ''admin'' WHERE email = ''evgeniyadmin@test.com'';'
+
+*Менять данные естественно нужно под себя*
+
+### Все тесты проводились в Postman, выдача прав - в консоли
+
+## Установка и запуск
+
+### Создание окружения
+```PowerShell
+python -m venv .venv
+.venv\Scripts\activate      
+pip install -r requirements.txt
+```
+
+### Запуск базы данных
 ```PowerShell
 docker compose up -d db
 ```
 
-### 2) Создаём и активируем venv
+### Применение миграций
 ```PowerShell
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-copy .env.example .env
-```
-
-### 3) Миграции
-```PowerShell
-$env:PYTHONPATH = (Get-Location)
 alembic upgrade head
 ```
 
-### 4) Запуск сервера
+### Запуск приложения
 ```PowerShell
 uvicorn app.main:app --reload
 ```
 
-### Ping
-```PowerShell
-curl.exe -s http://127.0.0.1:8000/ping
-```
-
-### Пользователи
-Создаём пользователя:
-```PowerShell
-curl -s -X POST http://127.0.0.1:8000/users/ -H "Content-Type: application/json" -d '{
-  "name": "Zhenya",
-  "email": "zhenya52@example.com",
-  "is_verified_author": true,
-  "avatar_url": null
-}'
-
-curl -s -X POST http://127.0.0.1:8000/users/ -H "Content-Type: application/json" -d '{
-  "name": "Alexei",
-  "email": "alexei69@example.com",
-  "is_verified_author": false,
-  "avatar_url": null
-}'
-```
-
-### Список:
-```PowerShell
-curl.exe -s http://127.0.0.1:8000/users/
-```
-### Обновляем данные пользователя:
-```PowerShell
-curl.exe -s -X PATCH http://127.0.0.1:8000/users/1 -H "Content-Type: application/json" -d '{
-  "name": "Alice Updated"
-}'
-```
-
-### Удаляем пользователя:
-```PowerShell
-curl.exe -i -X DELETE http://127.0.0.1:8000/users/1
-```
-
-### Создаём новости
-Создать новость:
-```PowerShell
-curl.exe -s -X POST http://127.0.0.1:8000/news/ -H "Content-Type: application/json" -d '{
-  "title": "Breaking",
-  "content": {"body":"JSON body"},
-  "cover_url": null,
-  "author_id": 1
-}'
-```
-
-### Список новостей:
-```PowerShell
-curl.exe -s http://127.0.0.1:8000/news/
-```
-
-### Обновляем новость:
-```PowerShell
-curl.exe -s -X PATCH http://127.0.0.1:8000/news/1 -H "Content-Type: application/json" -d '{
-  "title": "Breaking Updated"
-}'
-```
-
-### Удаляем новость:
-```PowerShell
-curl.exe -i -X DELETE http://127.0.0.1:8000/news/1
-```
-
-### Создание комментария
-```PowerShell
-curl.exe -s -X POST http://127.0.0.1:8000/comments/ -H "Content-Type: application/json" -d '{
-  "news_id": 1,
-  "author_id": 2,
-  "text": "Nice!"
-}'
-```
-
-### Список комментариев:
-```PowerShell
-curl.exe -s "http://127.0.0.1:8000/comments/?news_id=1"
-```
-
-### Обновляем коммент:
-```PowerShell
-curl.exe -s -X PATCH http://127.0.0.1:8000/comments/1 -H "Content-Type: application/json" -d '{
-  "text": "Edited text"
-}'
-```
-
-### Удаляем коммент:
-```PowerShell
-curl.exe -i -X DELETE http://127.0.0.1:8000/comments/1
-```
-
-## Генерация новой миграции при изменениях моделей
-```PowerShell
-alembic revision --autogenerate -m "feat: change models"
-alembic upgrade head
-```
