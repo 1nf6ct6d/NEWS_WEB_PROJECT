@@ -21,6 +21,7 @@ from app.models.user import User, UserRole
 from app.core.auth_deps import get_current_user
 
 from app.core.cache import set_json, get_json, delete, sadd, srem, smembers
+from app.observability.metrics import USERS_REGISTERED_TOTAL
 
 
 
@@ -55,6 +56,7 @@ def register(payload: RegisterIn, session: Session = Depends(get_session)):
     )
     session.add(user)
     session.commit()
+    USERS_REGISTERED_TOTAL.inc()
     return {"id": user.id, "email": user.email}
 
 @router.post("/login")

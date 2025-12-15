@@ -12,6 +12,12 @@ from app.core.cache import redis_client
 from app.models.user import User
 from app.models.news import News
 
+from app.observability.metrics import (
+    NEWS_NOTIFICATIONS_SENT_TOTAL,
+    NEWS_NOTIFICATIONS_FAILED_TOTAL,
+)
+
+
 logger = logging.getLogger("notifications")
 
 if not logger.handlers:
@@ -75,6 +81,12 @@ def send_new_news_notifications(self, news_id: int) -> None:
                 news.id,
                 news.title,
             )
+
+            NEWS_NOTIFICATIONS_SENT_TOTAL.inc()
+
+    except Exception:
+        NEWS_NOTIFICATIONS_FAILED_TOTAL.inc()
+        raise
     finally:
         session.close()
 

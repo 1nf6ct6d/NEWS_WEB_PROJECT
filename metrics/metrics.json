@@ -1,0 +1,805 @@
+[
+  {
+    "name": "python_gc_objects_collected",
+    "type": "counter",
+    "help": "Objects collected during gc",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "python_gc_objects_collected_total",
+        "labels": {
+          "generation": "0"
+        },
+        "value": 12969
+      },
+      {
+        "name": "python_gc_objects_collected_total",
+        "labels": {
+          "generation": "1"
+        },
+        "value": 5665
+      },
+      {
+        "name": "python_gc_objects_collected_total",
+        "labels": {
+          "generation": "2"
+        },
+        "value": 2255
+      }
+    ]
+  },
+  {
+    "name": "python_gc_objects_uncollectable",
+    "type": "counter",
+    "help": "Uncollectable objects found during GC",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "python_gc_objects_uncollectable_total",
+        "labels": {
+          "generation": "0"
+        },
+        "value": 0
+      },
+      {
+        "name": "python_gc_objects_uncollectable_total",
+        "labels": {
+          "generation": "1"
+        },
+        "value": 0
+      },
+      {
+        "name": "python_gc_objects_uncollectable_total",
+        "labels": {
+          "generation": "2"
+        },
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "python_gc_collections",
+    "type": "counter",
+    "help": "Number of times this generation was collected",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "python_gc_collections_total",
+        "labels": {
+          "generation": "0"
+        },
+        "value": 388
+      },
+      {
+        "name": "python_gc_collections_total",
+        "labels": {
+          "generation": "1"
+        },
+        "value": 35
+      },
+      {
+        "name": "python_gc_collections_total",
+        "labels": {
+          "generation": "2"
+        },
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "python_info",
+    "type": "gauge",
+    "help": "Python platform information",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "python_info",
+        "labels": {
+          "version": "3.10.19",
+          "implementation": "CPython",
+          "major": "3",
+          "minor": "10",
+          "patchlevel": "19"
+        },
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "process_virtual_memory_bytes",
+    "type": "gauge",
+    "help": "Virtual memory size in bytes.",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "process_virtual_memory_bytes",
+        "labels": {},
+        "value": 394510336.0
+      }
+    ]
+  },
+  {
+    "name": "process_resident_memory_bytes",
+    "type": "gauge",
+    "help": "Resident memory size in bytes.",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "process_resident_memory_bytes",
+        "labels": {},
+        "value": 110682112.0
+      }
+    ]
+  },
+  {
+    "name": "process_start_time_seconds",
+    "type": "gauge",
+    "help": "Start time of the process since unix epoch in seconds.",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "process_start_time_seconds",
+        "labels": {},
+        "value": 1765810576.66
+      }
+    ]
+  },
+  {
+    "name": "process_cpu_seconds",
+    "type": "counter",
+    "help": "Total user and system CPU time spent in seconds.",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "process_cpu_seconds_total",
+        "labels": {},
+        "value": 2.71
+      }
+    ]
+  },
+  {
+    "name": "process_open_fds",
+    "type": "gauge",
+    "help": "Number of open file descriptors.",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "process_open_fds",
+        "labels": {},
+        "value": 18
+      }
+    ]
+  },
+  {
+    "name": "process_max_fds",
+    "type": "gauge",
+    "help": "Maximum number of open file descriptors.",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "process_max_fds",
+        "labels": {},
+        "value": 1048576.0
+      }
+    ]
+  },
+  {
+    "name": "http_requests",
+    "type": "counter",
+    "help": "Total HTTP requests",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "http_requests_total",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "status_code": "200"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_requests_created",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "status_code": "200"
+        },
+        "value": 1765810579.1855066
+      },
+      {
+        "name": "http_requests_total",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "status_code": "500"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_requests_created",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "status_code": "500"
+        },
+        "value": 1765810625.479543
+      },
+      {
+        "name": "http_requests_total",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "status_code": "404"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_requests_created",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "status_code": "404"
+        },
+        "value": 1765810625.5532308
+      }
+    ]
+  },
+  {
+    "name": "http_request_duration_seconds",
+    "type": "histogram",
+    "help": "HTTP request duration in seconds",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "0.005"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "0.01"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "0.025"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "0.05"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "0.075"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "0.1"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "0.25"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "0.5"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "0.75"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "1.0"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "2.5"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "5.0"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "7.5"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "10.0"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics",
+          "le": "+Inf"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_count",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics"
+        },
+        "value": 101.0
+      },
+      {
+        "name": "http_request_duration_seconds_sum",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics"
+        },
+        "value": 0.1534791399990354
+      },
+      {
+        "name": "http_request_duration_seconds_created",
+        "labels": {
+          "method": "GET",
+          "path": "/metrics"
+        },
+        "value": 1765810579.1855297
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "0.005"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "0.01"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "0.025"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "0.05"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "0.075"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "0.1"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "0.25"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "0.5"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "0.75"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "1.0"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "2.5"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "5.0"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "7.5"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "10.0"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug",
+          "le": "+Inf"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_request_duration_seconds_count",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug"
+        },
+        "value": 3.0
+      },
+      {
+        "name": "http_request_duration_seconds_sum",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug"
+        },
+        "value": 0.060710606999236916
+      },
+      {
+        "name": "http_request_duration_seconds_created",
+        "labels": {
+          "method": "GET",
+          "path": "/sentry-debug"
+        },
+        "value": 1765810625.479564
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "0.005"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "0.01"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "0.025"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "0.05"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "0.075"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "0.1"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "0.25"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "0.5"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "0.75"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "1.0"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "2.5"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "5.0"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "7.5"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "10.0"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico",
+          "le": "+Inf"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_count",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico"
+        },
+        "value": 2.0
+      },
+      {
+        "name": "http_request_duration_seconds_sum",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico"
+        },
+        "value": 0.0018097849988407688
+      },
+      {
+        "name": "http_request_duration_seconds_created",
+        "labels": {
+          "method": "GET",
+          "path": "/favicon.ico"
+        },
+        "value": 1765810625.5532675
+      }
+    ]
+  },
+  {
+    "name": "users_registered",
+    "type": "counter",
+    "help": "Number of registered users",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "users_registered_total",
+        "labels": {},
+        "value": 0.0
+      },
+      {
+        "name": "users_registered_created",
+        "labels": {},
+        "value": 1765810578.1793864
+      }
+    ]
+  },
+  {
+    "name": "news_created",
+    "type": "counter",
+    "help": "Number of created news",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "news_created_total",
+        "labels": {},
+        "value": 0.0
+      },
+      {
+        "name": "news_created_created",
+        "labels": {},
+        "value": 1765810578.179398
+      }
+    ]
+  },
+  {
+    "name": "news_notifications_sent",
+    "type": "counter",
+    "help": "Number of sent 'new news' notifications",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "news_notifications_sent_total",
+        "labels": {},
+        "value": 0.0
+      },
+      {
+        "name": "news_notifications_sent_created",
+        "labels": {},
+        "value": 1765810578.1794074
+      }
+    ]
+  },
+  {
+    "name": "news_notifications_failed",
+    "type": "counter",
+    "help": "Number of failed 'new news' notifications",
+    "timestamp": 1765811064.2281835,
+    "samples": [
+      {
+        "name": "news_notifications_failed_total",
+        "labels": {},
+        "value": 0.0
+      },
+      {
+        "name": "news_notifications_failed_created",
+        "labels": {},
+        "value": 1765810578.1794171
+      }
+    ]
+  }
+]

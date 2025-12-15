@@ -11,6 +11,7 @@ from app.models.news import News
 from app.tasks.notifications import send_new_news_notifications
 from app.core.cache import get_json, set_json, delete
 from app.core.db import settings
+from app.observability.metrics import NEWS_CREATED_TOTAL
 
 
 router = APIRouter(prefix="/news", tags=["news"])
@@ -36,6 +37,7 @@ def create_news(
     )
     session.add(news)
     session.commit()
+    NEWS_CREATED_TOTAL.inc()
     delete(f"news:{news.id}")
     session.refresh(news)
     session.add(news)
