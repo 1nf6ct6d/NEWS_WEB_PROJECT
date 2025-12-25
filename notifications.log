@@ -4,3 +4,8 @@
 2025-11-13 15:47:47,924 INFO notifications - NEW_NEWS user_id=1 email=testuser@test.com news_id=3 title='Celeryyyy test news'
 2025-11-13 15:47:47,925 INFO notifications - NEW_NEWS user_id=3 email=testevg@example.com news_id=3 title='Celeryyyy test news'
 2025-11-13 15:47:47,926 INFO notifications - NEW_NEWS user_id=2 email=test@example.com news_id=3 title='Celeryyyy test news'
+2025-12-25 17:24:06,030 WARNING notifications - send_new_news_notifications: news 1 not found
+2025-12-25 18:05:18,529 WARNING notifications - send_new_news_notifications: news 1 not found
+2025-12-25 18:06:01,408 WARNING notifications - send_new_news_notifications: news 1 not found
+2025-12-25 18:12:21,267 WARNING notifications - send_new_news_notifications: news 1 not found
+2025-12-25 18:12:29,961 WARNING notifications - send_new_news_notifications: news 1 not found

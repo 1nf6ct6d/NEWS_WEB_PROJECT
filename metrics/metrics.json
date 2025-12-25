@@ -3,28 +3,28 @@
     "name": "python_gc_objects_collected",
     "type": "counter",
     "help": "Objects collected during gc",
-    "timestamp": 1765811064.2281835,
+    "timestamp": 1766675562.5205784,
     "samples": [
       {
         "name": "python_gc_objects_collected_total",
         "labels": {
           "generation": "0"
         },
-        "value": 12969
+        "value": 5431
       },
       {
         "name": "python_gc_objects_collected_total",
         "labels": {
           "generation": "1"
         },
-        "value": 5665
+        "value": 3956
       },
       {
         "name": "python_gc_objects_collected_total",
         "labels": {
           "generation": "2"
         },
-        "value": 2255
+        "value": 680
       }
     ]
   },
@@ -32,7 +32,7 @@
     "name": "python_gc_objects_uncollectable",
     "type": "counter",
     "help": "Uncollectable objects found during GC",
-    "timestamp": 1765811064.2281835,
+    "timestamp": 1766675562.5205784,
     "samples": [
       {
         "name": "python_gc_objects_uncollectable_total",
@@ -61,28 +61,28 @@
     "name": "python_gc_collections",
     "type": "counter",
     "help": "Number of times this generation was collected",
-    "timestamp": 1765811064.2281835,
+    "timestamp": 1766675562.5205784,
     "samples": [
       {
         "name": "python_gc_collections_total",
         "labels": {
           "generation": "0"
         },
-        "value": 388
+        "value": 319
       },
       {
         "name": "python_gc_collections_total",
         "labels": {
           "generation": "1"
         },
-        "value": 35
+        "value": 28
       },
       {
         "name": "python_gc_collections_total",
         "labels": {
           "generation": "2"
         },
-        "value": 3
+        "value": 2
       }
     ]
   },
@@ -90,96 +90,18 @@
     "name": "python_info",
     "type": "gauge",
     "help": "Python platform information",
-    "timestamp": 1765811064.2281835,
+    "timestamp": 1766675562.5205784,
     "samples": [
       {
         "name": "python_info",
         "labels": {
-          "version": "3.10.19",
+          "version": "3.12.0",
           "implementation": "CPython",
           "major": "3",
-          "minor": "10",
-          "patchlevel": "19"
+          "minor": "12",
+          "patchlevel": "0"
         },
         "value": 1
-      }
-    ]
-  },
-  {
-    "name": "process_virtual_memory_bytes",
-    "type": "gauge",
-    "help": "Virtual memory size in bytes.",
-    "timestamp": 1765811064.2281835,
-    "samples": [
-      {
-        "name": "process_virtual_memory_bytes",
-        "labels": {},
-        "value": 394510336.0
-      }
-    ]
-  },
-  {
-    "name": "process_resident_memory_bytes",
-    "type": "gauge",
-    "help": "Resident memory size in bytes.",
-    "timestamp": 1765811064.2281835,
-    "samples": [
-      {
-        "name": "process_resident_memory_bytes",
-        "labels": {},
-        "value": 110682112.0
-      }
-    ]
-  },
-  {
-    "name": "process_start_time_seconds",
-    "type": "gauge",
-    "help": "Start time of the process since unix epoch in seconds.",
-    "timestamp": 1765811064.2281835,
-    "samples": [
-      {
-        "name": "process_start_time_seconds",
-        "labels": {},
-        "value": 1765810576.66
-      }
-    ]
-  },
-  {
-    "name": "process_cpu_seconds",
-    "type": "counter",
-    "help": "Total user and system CPU time spent in seconds.",
-    "timestamp": 1765811064.2281835,
-    "samples": [
-      {
-        "name": "process_cpu_seconds_total",
-        "labels": {},
-        "value": 2.71
-      }
-    ]
-  },
-  {
-    "name": "process_open_fds",
-    "type": "gauge",
-    "help": "Number of open file descriptors.",
-    "timestamp": 1765811064.2281835,
-    "samples": [
-      {
-        "name": "process_open_fds",
-        "labels": {},
-        "value": 18
-      }
-    ]
-  },
-  {
-    "name": "process_max_fds",
-    "type": "gauge",
-    "help": "Maximum number of open file descriptors.",
-    "timestamp": 1765811064.2281835,
-    "samples": [
-      {
-        "name": "process_max_fds",
-        "labels": {},
-        "value": 1048576.0
       }
     ]
   },
@@ -187,61 +109,97 @@
     "name": "http_requests",
     "type": "counter",
     "help": "Total HTTP requests",
-    "timestamp": 1765811064.2281835,
+    "timestamp": 1766675562.5205784,
     "samples": [
       {
         "name": "http_requests_total",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "status_code": "200"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_requests_created",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "status_code": "200"
         },
-        "value": 1765810579.1855066
+        "value": 1766675560.7592318
+      },
+      {
+        "name": "http_requests_total",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/register",
+          "status_code": "200"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_requests_created",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/register",
+          "status_code": "200"
+        },
+        "value": 1766675561.1216257
+      },
+      {
+        "name": "http_requests_total",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "status_code": "200"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_requests_created",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "status_code": "200"
+        },
+        "value": 1766675561.1841576
       },
       {
         "name": "http_requests_total",
         "labels": {
           "method": "GET",
-          "path": "/sentry-debug",
-          "status_code": "500"
+          "path": "/docs",
+          "status_code": "200"
         },
-        "value": 3.0
+        "value": 1.0
       },
       {
         "name": "http_requests_created",
         "labels": {
           "method": "GET",
-          "path": "/sentry-debug",
-          "status_code": "500"
+          "path": "/docs",
+          "status_code": "200"
         },
-        "value": 1765810625.479543
+        "value": 1766675561.8037367
       },
       {
         "name": "http_requests_total",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
-          "status_code": "404"
+          "path": "/openapi.json",
+          "status_code": "200"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_requests_created",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
-          "status_code": "404"
+          "path": "/openapi.json",
+          "status_code": "200"
         },
-        "value": 1765810625.5532308
+        "value": 1766675562.5205784
       }
     ]
   },
@@ -249,484 +207,802 @@
     "name": "http_request_duration_seconds",
     "type": "histogram",
     "help": "HTTP request duration in seconds",
-    "timestamp": 1765811064.2281835,
+    "timestamp": 1766675562.5205784,
     "samples": [
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "0.005"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "0.01"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "0.025"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "0.05"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "0.075"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "0.1"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "0.25"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "0.5"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "0.75"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "1.0"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "2.5"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "5.0"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "7.5"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "10.0"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/metrics",
+          "path": "/",
           "le": "+Inf"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_count",
         "labels": {
           "method": "GET",
-          "path": "/metrics"
+          "path": "/"
         },
-        "value": 101.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_sum",
         "labels": {
           "method": "GET",
-          "path": "/metrics"
+          "path": "/"
         },
-        "value": 0.1534791399990354
+        "value": 0.0011250999996264
       },
       {
         "name": "http_request_duration_seconds_created",
         "labels": {
           "method": "GET",
-          "path": "/metrics"
+          "path": "/"
         },
-        "value": 1765810579.1855297
+        "value": 1766675560.7592318
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "0.005"
         },
-        "value": 2.0
+        "value": 0.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "0.01"
         },
-        "value": 2.0
+        "value": 0.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "0.025"
         },
-        "value": 2.0
+        "value": 0.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "0.05"
         },
-        "value": 2.0
+        "value": 0.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "0.075"
         },
-        "value": 3.0
+        "value": 0.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "0.1"
         },
-        "value": 3.0
+        "value": 0.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "0.25"
         },
-        "value": 3.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "0.5"
         },
-        "value": 3.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "0.75"
         },
-        "value": 3.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "1.0"
         },
-        "value": 3.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "2.5"
         },
-        "value": 3.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "5.0"
         },
-        "value": 3.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "7.5"
         },
-        "value": 3.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
-          "method": "GET",
-          "path": "/sentry-debug",
+          "method": "POST",
+          "path": "/auth/register",
           "le": "10.0"
         },
-        "value": 3.0
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/register",
+          "le": "+Inf"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_count",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/register"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_sum",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/register"
+        },
+        "value": 0.10624479999933101
+      },
+      {
+        "name": "http_request_duration_seconds_created",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/register"
+        },
+        "value": 1766675561.1216257
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "0.005"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "0.01"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "0.025"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "0.05"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "0.075"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "0.1"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "0.25"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "0.5"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "0.75"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "1.0"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "2.5"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "5.0"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "7.5"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "10.0"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login",
+          "le": "+Inf"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_count",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_sum",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login"
+        },
+        "value": 0.05514050000056159
+      },
+      {
+        "name": "http_request_duration_seconds_created",
+        "labels": {
+          "method": "POST",
+          "path": "/auth/login"
+        },
+        "value": 1766675561.1841576
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/sentry-debug",
+          "path": "/docs",
+          "le": "0.005"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "0.01"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "0.025"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "0.05"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "0.075"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "0.1"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "0.25"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "0.5"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "0.75"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "1.0"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "2.5"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "5.0"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "7.5"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
+          "le": "10.0"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "http_request_duration_seconds_bucket",
+        "labels": {
+          "method": "GET",
+          "path": "/docs",
           "le": "+Inf"
         },
-        "value": 3.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_count",
         "labels": {
           "method": "GET",
-          "path": "/sentry-debug"
+          "path": "/docs"
         },
-        "value": 3.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_sum",
         "labels": {
           "method": "GET",
-          "path": "/sentry-debug"
+          "path": "/docs"
         },
-        "value": 0.060710606999236916
+        "value": 0.0002579000010882737
       },
       {
         "name": "http_request_duration_seconds_created",
         "labels": {
           "method": "GET",
-          "path": "/sentry-debug"
+          "path": "/docs"
         },
-        "value": 1765810625.479564
+        "value": 1766675561.8037367
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "0.005"
         },
-        "value": 2.0
+        "value": 0.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "0.01"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "0.025"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "0.05"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "0.075"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "0.1"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "0.25"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "0.5"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "0.75"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "1.0"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "2.5"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "5.0"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "7.5"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "10.0"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_bucket",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico",
+          "path": "/openapi.json",
           "le": "+Inf"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_count",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico"
+          "path": "/openapi.json"
         },
-        "value": 2.0
+        "value": 1.0
       },
       {
         "name": "http_request_duration_seconds_sum",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico"
+          "path": "/openapi.json"
         },
-        "value": 0.0018097849988407688
+        "value": 0.00856960000055551
       },
       {
         "name": "http_request_duration_seconds_created",
         "labels": {
           "method": "GET",
-          "path": "/favicon.ico"
+          "path": "/openapi.json"
         },
-        "value": 1765810625.5532675
+        "value": 1766675562.5205784
       }
     ]
   },
@@ -734,17 +1010,17 @@
     "name": "users_registered",
     "type": "counter",
     "help": "Number of registered users",
-    "timestamp": 1765811064.2281835,
+    "timestamp": 1766675562.5205784,
     "samples": [
       {
         "name": "users_registered_total",
         "labels": {},
-        "value": 0.0
+        "value": 1.0
       },
       {
         "name": "users_registered_created",
         "labels": {},
-        "value": 1765810578.1793864
+        "value": 1766675559.618466
       }
     ]
   },
@@ -752,7 +1028,7 @@
     "name": "news_created",
     "type": "counter",
     "help": "Number of created news",
-    "timestamp": 1765811064.2281835,
+    "timestamp": 1766675562.5205784,
     "samples": [
       {
         "name": "news_created_total",
@@ -762,7 +1038,7 @@
       {
         "name": "news_created_created",
         "labels": {},
-        "value": 1765810578.179398
+        "value": 1766675559.618466
       }
     ]
   },
@@ -770,7 +1046,7 @@
     "name": "news_notifications_sent",
     "type": "counter",
     "help": "Number of sent 'new news' notifications",
-    "timestamp": 1765811064.2281835,
+    "timestamp": 1766675562.5205784,
     "samples": [
       {
         "name": "news_notifications_sent_total",
@@ -780,7 +1056,7 @@
       {
         "name": "news_notifications_sent_created",
         "labels": {},
-        "value": 1765810578.1794074
+        "value": 1766675559.618466
       }
     ]
   },
@@ -788,7 +1064,7 @@
     "name": "news_notifications_failed",
     "type": "counter",
     "help": "Number of failed 'new news' notifications",
-    "timestamp": 1765811064.2281835,
+    "timestamp": 1766675562.5205784,
     "samples": [
       {
         "name": "news_notifications_failed_total",
@@ -798,7 +1074,7 @@
       {
         "name": "news_notifications_failed_created",
         "labels": {},
-        "value": 1765810578.1794171
+        "value": 1766675559.618466
       }
     ]
   }
